@@ -325,7 +325,7 @@ class TrajectoryNode(Node):
         d = np.linalg.norm(pbase - self.pobs)
         if d < self.dinf:
             away = (pbase - self.pobs) / d
-            qdot_secondary[0:2] = self.c_obs * (1/d - 1/self.dinf) * away
+            qdot_secondary[0:2] = self.c_obs * (pbase - self.pobs) / d**2
 
         qcdot = qdot1 + qdot2 + N2 @ qdot_secondary
 
